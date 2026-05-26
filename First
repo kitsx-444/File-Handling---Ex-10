@@ -1,0 +1,28 @@
+def entry_save():
+
+	pair = input('Currency Pair: ').upper()
+
+	valid = ['Bullish', 'Bearish', 'Neutral']
+
+	sentiment = input('Sentiment Blease: ').title()
+
+	while sentiment not in valid:
+		sentiment = input('Sentiment Blease: ').title()
+
+	note = input('Extra Notes: ').title()
+	entry_dict = [{'Pair': pair, 'Sentiment': sentiment, 'Note': note}]
+
+	with open('sentiment_log.txt', 'a') as feedback: # Good habit, it auto closes the file handling code.
+		feedback.write(f'{pair} | {sentiment} | {note} \n')
+	return entry_dict
+
+entry_save()
+
+def display_entries():
+	print('\nEntry Saved')
+	print('--- Sentiment Log ---')
+
+	with open('sentiment_log.txt', 'r') as display:
+		print(display.read())
+
+display_entries()
